@@ -3,25 +3,33 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const guides = [
   { href: '/guide/basic/start', no: '01', title: '첫걸음 가이드', text: '디스코드 가입·인증, 전용 클라이언트 접속과 첫 직업 선택', tag: '먼저 읽기' },
-  { href: '/guide/basic/tutorial', no: '02', title: '신규 유저 안내 맵', text: '안내 맵을 확인하고 앞으로 이동해 NPC를 눌러 츄르월드로 출발', tag: '접속 후 안내' },
+  { href: '/guide/basic/tutorial', no: '02', title: '공항 로비와 스폰 안내', text: '첫 이름 등록과 비행기 타기, 시청 실습과 스폰 시설 위치', tag: '접속 후 안내' },
   { href: '/guide/basic/menu', no: '03', title: '메뉴 사용법', text: 'Shift + F 메뉴에서 워프·생활·생산·상점·편의 기능 찾기', tag: '핵심 기능' },
   { href: '/map', no: '04', title: '월드 안내', text: '스폰, 마을 1~6, 야생 1~6, 지옥과 엔더', tag: '월드' },
-  { href: '/guide/basic/village', no: '05', title: '마을', text: '점유, 그룹, 멤버·손님, 조공, 주간 세금과 레벨', tag: '정착' },
+  { href: '/guide/basic/village', no: '05', title: '마을', text: '점유, 그룹, 멤버·손님, 기여도, 마을 성장과 축복', tag: '정착' },
   { href: '/guide/basic/construction', no: '06', title: '마을 건축', text: '건설 도면, 도구함, 장식 가구와 효과 타워 설치', tag: '정착' },
   { href: '/guide/basic/storage', no: '07', title: '자동 창고 정리', text: '투입함 만들기, 액자로 품목 분류와 자동 보관', tag: '편의' },
-  { href: '/guide/basic/travel', no: '08', title: '이동과 홈', text: '개인 홈, 공개 홈, 랜덤 이동, 상점 택시와 엘리베이터', tag: '편의' },
+  { href: '/guide/basic/travel', no: '08', title: '이동과 홈', text: '개인 홈, 공개 홈, 랜덤 이동, 스폰 월드맵과 엘리베이터', tag: '편의' },
   { href: '/guide/basic/camera', no: '09', title: '카메라와 벽 사진', text: '사진 촬영과 편집, 필름 인화, 벽 사진 설치와 관리', tag: '콘텐츠' },
-  { href: '/guide/basic/bag', no: '10', title: '가방', text: '보관 공간, 확장 비용, 페이지와 자동 획득 설정', tag: '편의' },
+  { href: '/guide/basic/bag', no: '10', title: '가방', text: '보관 공간, 확장 비용, 모두 꺼내기와 자동 획득 설정', tag: '편의' },
   { href: '/guide/basic/mailbox', no: '11', title: '우편함', text: '아이템 발송 비용, 수령과 보관 한도', tag: '편의' },
   { href: '/guide/basic/shop', no: '12', title: '상점과 거래', text: '거래소, 후원상점, 생활상점과 물물교환', tag: '경제' },
   { href: '/guide/basic/marketplace', no: '13', title: '유저 거래소', text: '판매 등록, 구매 주문, 보관함과 정산', tag: '경제' },
   { href: '/guide/basic/economy', no: '14', title: '재화·교환·ATM', text: '돈 보내기, 물물교환, 작물교환과 츄르 환전', tag: '경제' },
   { href: '/guide/basic/requests', no: '15', title: '의뢰', text: '일일·주간·월간 목표와 새로고침', tag: '성장' },
-  { href: '/guide/basic/codi', no: '16', title: '코디와 뽑기', text: '코디 보관함과 코디·도구·방어구 스킨 뽑기', tag: '치장' },
+  { href: '/guide/basic/codi', no: '16', title: '코디와 뽑기', text: '진열대 구매와 염색, 코디·도구·방어구 스킨 뽑기', tag: '치장' },
   { href: '/guide/basic/drawing', no: '17', title: '그림 그리기', text: '자체 그림 편집기, 작품 관리·지도 출력과 주변 관람', tag: '콘텐츠' },
   { href: '/guide/basic/diving-chair', no: '18', title: '잠수 서버와 별 포인트', text: '전용 잠수 서버 이동, 별 판매와 의자 등록', tag: '콘텐츠' },
   { href: '/support/membership', no: '19', title: '츄르냥 멤버십', text: '등급별 홈·잠금·이동·로얄 전용 혜택', tag: '후원' },
-  { href: '/guide/basic/hud', no: '20', title: 'HUD와 채팅 설정', text: 'J키로 HUD 배치, 상단 정보창과 채팅 글자 크기 조절', tag: '화면 설정' }
+  { href: '/guide/basic/hud', no: '20', title: 'HUD와 채팅 설정', text: 'J키로 HUD 배치, 상단 정보창과 채팅 글자 크기 조절', tag: '화면 설정' },
+  { href: '/guide/basic/free-market', no: '21', title: '자유시장', text: '스폰 좌판 대여, 판매·매입, 보관함과 정산', tag: '경제' },
+  { href: '/guide/basic/pets', no: '22', title: '츄르냥 부화와 탐험', text: '알 구하기, 생활 펫의 작업·승급과 컬렉션 탐험', tag: '펫' },
+  { href: '/guide/basic/harbor', no: '23', title: '여울항과 첫 항해', text: '첫 배 받기, 갑판 낚시, 해루질과 선박 증축', tag: '탐험' },
+  { href: '/guide/basic/skyfield', no: '24', title: '하늘섬 원정', text: '원정권 구하기, 출항, 화물 운반과 메달 교환', tag: '탐험' },
+  { href: '/guide/basic/riding', no: '25', title: '라이딩', text: '탈것 구입과 탑승, 운전 키와 내리는 방법', tag: '이동' },
+  { href: '/guide/basic/emotes', no: '26', title: '이모트와 함께 춤추기', text: 'B키 휠 설정, F키로 참여하는 동작과 뽑기', tag: '소셜' },
+  { href: '/guide/basic/instruments', no: '27', title: '악기와 합주', text: '악보 작성·저장, 독주와 2~8인 합주', tag: '음악' },
+  { href: '/combat/minigames', no: '28', title: '미니게임', text: '스폰 게임센터에서 체스와 야추 즐기기', tag: '게임' }
 ];
 ---
 
