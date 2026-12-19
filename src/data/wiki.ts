@@ -19,23 +19,35 @@ export const wikiSections: WikiSection[] = [
     entries: [
       { href: '/guide', title: '빠른 시작 요약', description: '가입, 전용 클라이언트와 첫 활동을 한 페이지로 확인', keywords: '빠른 시작 요약 접속 전용클라이언트 디스코드' },
       { href: '/guide/basic/start', title: '첫걸음 가이드', description: '디스코드 가입·인증, 전용 클라이언트 접속과 추천 진행 순서', keywords: '초보 시작 입문 가입 디스코드 인증 화이트리스트 전용클라이언트 길라잡이' },
-      { href: '/guide/basic/tutorial', title: '공항 로비와 스폰 안내', description: '첫 이름 등록, 비행기 타기, 시청 실습과 상점 위치', keywords: '안내 맵 공항 로비 신규 시작 한닉 닉네임 01번 02번 생활안내원 비행기 NPC 출발 스폰 월드맵 위치 좌표 시청 직업실습 선착장 교환소' },
-      { href: '/guide/basic/menu', title: '메뉴 사용법', description: '통합 메뉴, 지도·비행·채팅 단축키와 키보드 설정', keywords: '메뉴 단축키 키보드 키변경 N M G H 지도 비행 채팅 워프 상점 거래소 음악 플레이리스트 스폰 BGM 월드맵 큰칭호 이름칭호' },
+      { href: '/guide/basic/troubleshooting', title: '접속 문제 해결', description: '런처 실행과 로그인, 접속 거절, 리소스팩과 단축키 문제 해결', keywords: '접속오류 접속문제 접속안됨 접속실패 서버접속 런처 실행 다운로드 업데이트 설치 화리 화리등록 화리정보 화리변경 문의센터 서버이용문의 다운로드실패 화이트리스트 디스코드 인증 Microsoft 로그인 계정 전용클라이언트 리소스팩 리소스팩오류 팩적용 ShiftF 쉬프트F 단축키 메뉴안열림 안열려요 안돼요 문의' },
+      { href: '/guide/basic/tutorial', title: '공항 로비와 스폰 안내', description: '첫 이름 등록, 비행기 타기, 시청 실습과 상점 위치', keywords: '안내 맵 공항 로비 신규 시작 한닉 닉네임 01번 02번 생활안내원 비행기 NPC 출발 스폰 월드맵 NPC위치 위치 좌표 시청 직업실습 선착장 교환소' },
+      { href: '/guide/basic/menu', title: '메뉴 사용법', description: '통합 메뉴, 지도·비행·채팅 단축키와 키보드 설정', keywords: '메뉴 shiftf 통합메뉴 단축키 키보드 키변경 N M G H 지도 비행 채팅 워프 상점 거래소 음악 플레이리스트 스폰 BGM 월드맵 큰칭호 이름칭호' },
       { href: '/guide/basic/hud', title: 'HUD와 채팅 설정', description: 'J키 화면 배치·채팅 설정, 공지·귓말 강조와 TAB 생활 레벨', keywords: 'HUD J 설정 배치 편지지 크기 80 투명도 표시 채팅 글자 이모티콘 쿨타임 단축키 숨기기 공지 귓말 강조 알림 TAB 사육사 레벨' },
       { href: '/map', title: '월드 안내', description: '스폰·마을·야생, 지옥·엔더와 탐험 지역', keywords: '지도 월드 이동 워프 야생 지옥 네더 엔더 여울항 하늘섬 월드맵 인벤세이브 사망 인벤토리 유지' },
       { href: '/commands', title: '명령어 모음', description: '자주 쓰는 플레이어 명령어', keywords: '명령 커맨드 도움말' }
     ]
   },
   {
+    title: '마을',
+    eyebrow: 'VILLAGE',
+    entries: [
+      { href: '/guide/basic/village', title: '마을 시작하기', description: '내 마을 만들기, 마을 찾기, 홈 설정과 비행', keywords: '마을 마을생성 마을가입 마을찾기 마을월드 마을스폰 홈 비행 마을플라이 정착' },
+      { href: '/guide/basic/village-land', title: '마을 점유와 권한', description: '청크 점유와 해제, 그룹별 권한, 바이옴과 로그', keywords: '점유 땅 해제 클레임 청크 그룹 마을권한 권한설정 프리셋 PVP 바이옴 마을로그 로그막대기' },
+      { href: '/guide/basic/village-members', title: '마을원과 직책', description: '마을원 초대, 직책과 위임, 탈퇴와 해체 전 확인할 일', keywords: '마을원 초대 마을초대 마을수락 마을거절 마을탈퇴 탈퇴 마을이전 이사 마을해체 마을복구 추방 직책 위임 부마을장 매니저 잠금' },
+      { href: '/guide/basic/village-visits', title: '공개 마을과 손님', description: '다른 마을 방문, 출입 권한과 손님 초대', keywords: '마을목록 공개마을 마을방문 출입 승인 공개홈 손님초대 마을손님 손님수락 손님거절 외부인' },
+      { href: '/guide/basic/village-farming', title: '마을 경작지', description: '공동 경작지 지정과 해제, 레벨과 점유에 따른 한도', keywords: '마을경작지 경작지한도 농지 화분 농사 농장 밭 청크제한 경작지설정 경작지정보 작물보호' },
+      { href: '/guide/basic/village-growth', title: '마을 성장과 세금', description: '마을 스킬과 축복 받기, 기여도·조공·금고와 주간 세금', keywords: '마을성장 마을레벨 마을스킬 축복 효과받기 액티브 활력 패시브 마을활동 기여도 조공 세금 마을금고 출금 마을랭킹 인원한도 점유한도' }
+    ]
+  },
+  {
     title: '정착과 편의',
     eyebrow: 'SETTLEMENT',
     entries: [
-      { href: '/guide/basic/village', title: '마을', description: '마을 성장과 스킬, 점유·경작지, 권한과 손님', keywords: '마을 성장 축복 활동 기여도 활력 마을스킬 클레임 점유 청크 한도 경작지 농지 출입 권한 프리셋 PVP 바이옴 그룹 조공 세금 부마을장 금고 출금 공개 방문 소개 비행 초대 손님 로그 로그막대기 랭킹' },
       { href: '/guide/basic/construction', title: '마을 건축', description: '건설 도면, 가구 설치와 회수, 24시간 효과 타워', keywords: '마을 건축 건설 도면 츄르 코인 건차 도구함 회수 반환 원목 묶음 장식 가구 앉기 눕기 중세 시장 주점 효과 타워 나무신 땅의신 24시간 자정 유지비 HybridBuild 가을들판 250 벽 천장 풍차 허수아비 건초더미 가랜드' },
       { href: '/guide/basic/storage', title: '자동 창고 정리', description: '투입함과 액자로 품목별 자동 분류, 창고 생성과 관리', keywords: '창고 자동창고 자동정리 창고정리 투입함 상자 큰상자 액자 분류 필터 바닐라 보관 새로고침 일시정지 LifeStorageSorter' },
       { href: '/guide/basic/travel', title: '이동과 홈', description: '개인 홈, 랜덤 이동, 스폰 월드맵과 엘리베이터', keywords: '홈 셋홈 공개홈 rtp back 스폰 월드맵 중앙 안내도 썰매 상점 강화소 목적지 엘리베이터 이동' },
       { href: '/guide/basic/camera', title: '카메라와 벽 사진', description: '촬영·편집, 사진첩 30장과 벽 사진 설치 한도', keywords: '카메라 사진 촬영 필름 인화 사진첩 30장 벽사진 스티커 필터 줌 churcamera ccamera' },
-      { href: '/guide/basic/bag', title: '가방', description: '코인·프리미엄 독립 확장, 모두 넣기·꺼내기와 로얄 보너스 공간', keywords: '가방 인벤토리 모두넣기 모두꺼내기 필터 심층암 확장 츄르코인 455 코인10회 프리미엄확장권 20회 독립 자동획득 로얄 27칸 279칸 306칸 31줄 34줄' },
+      { href: '/guide/basic/bag', title: '가방', description: '코인·프리미엄 독립 확장, 모두 넣기·꺼내기와 로얄 보너스 공간', keywords: '가방 인벤토리 가방필터 모두넣기 모두꺼내기 필터 심층암 확장 츄르코인 455 코인10회 프리미엄확장권 20회 독립 자동획득 로얄 27칸 279칸 306칸 31줄 34줄' },
       { href: '/guide/basic/mailbox', title: '우편함', description: '아이템 발송·수령, 보관 기간과 시스템 회수품', keywords: '우편 메일 발송 수령 보관함 회수품 만료 입장권 빨간우편함' },
       { href: '/guide/basic/shop', title: '상점과 거래', description: '종합상점, 원격상점, 후원 상품과 추천 보상', keywords: '상점 종합상점 원격상점 후원누적금 패키지 나무상점 황금원목 황금나무 판매 거래소 후원상점 츄르 물물교환 재분배 주문서 마을비행 이용권 요리시세 추천상자 가챠수령 보상' },
       { href: '/guide/basic/marketplace', title: '유저 거래소', description: '28일 매물 등록, 구매 주문에 한 묶음 판매와 정산', keywords: '거래소 등록 판매 구매주문 삽니다 팝니다 검색 수수료 보관함 정산 에스크로 28일 묶음' },
@@ -51,7 +63,7 @@ export const wikiSections: WikiSection[] = [
     title: '탐험과 취미',
     eyebrow: 'EXPLORATION & HOBBIES',
     entries: [
-      { href: '/guide/basic/pets', title: '츄르냥 부화와 탐험', description: '알 구하기, 생활 펫의 작업·승급과 컬렉션 탐험', keywords: '츄르냥이 펫 펫샵 알 펫알 부화기 야생알 뽑기냥 부화의모래 드릴 전기톱 트랙터 후라이팬 어부 낚시가방 기력 자동급식 간식 성장정수 탐험일지 외형 등록권' },
+      { href: '/guide/basic/pets', title: '츄르냥 부화와 탐험', description: '부화와 탐험, 직업별 작업·기력 관리, 펫이 멈췄을 때 확인할 것', keywords: '츄르냥이 펫 펫샵 알 펫알 부화기 야생알 뽑기냥 부화의모래 드릴 전기톱 트랙터 트랙터창고 후라이팬 어부 낚시가방 낚시효과 자동낚시 펫작업 기력 자동급식 보조효과 훈장 중복 승급 펫이안돼요 작업중단 간식 성장정수 탐험일지 외형 등록권' },
       { href: '/guide/basic/harbor', title: '여울항과 첫 항해', description: '첫 배 받기, 갑판 낚시, 해루질과 선박 증축', keywords: '여울항 바다 항해 선장 츄르냥 나루 선박개조 항해기록 조선소 증축재료 해루질 어창 정박 부두 선착장 희귀어' },
       { href: '/guide/basic/skyfield', title: '하늘섬 원정', description: '원정권 구하기, 출항, 화물 운반과 메달 교환', keywords: '하늘섬 하늘필드 하늘원정권 원정종 15분 화물 기중기 카드 하늘메달 입장권조각 교역상' },
       { href: '/guide/basic/riding', title: '라이딩', description: '탈것 구입과 탑승, 운전 키와 내리는 방법', keywords: '라이딩 탈것 자전거 킥보드 레트로 스쿠터 뭉게구름 마법 양탄자 경적 하차' },
@@ -99,7 +111,7 @@ export const wikiSections: WikiSection[] = [
     title: '생활·생산 안내',
     eyebrow: 'LIFE GUIDE',
     entries: [
-      { href: '/life/growth', title: '성장 구조', description: '생활력과 황금 아이템, 공용 스탯·직업 숙련도·스킬 랭크', keywords: '생활력 /생활력 펫 수집 황금아이템 공용 2레벨 1포인트 숙련도 80 재분배 근로 지식 감각 행운 스탯 투자 포인트 직접20 확장25 유효35 스킬확장 생산', icon: 'lifework.png' },
+      { href: '/life/growth', title: '성장 구조', description: '생활력과 황금 아이템, 공용 스탯·직업 숙련도·스킬 랭크', keywords: '생활력 /생활력 복귀 스탯초기화 스킬초기화 초기화 스탯투자 재분배 펫 수집 황금아이템 공용 2레벨 1포인트 숙련도 80 재분배 근로 지식 감각 행운 스탯 투자 포인트 직접20 확장25 유효35 스킬확장 생산', icon: 'lifework.png' },
       { href: '/life/recipes', title: '생활 제작법', description: '재료 자동 배치, 6칸 대기열과 생활 제작법', keywords: '여울항 츄르스톤 낚싯대강화 그래플링앵커 조약돌뭉치 제작법 조합법 재료 자동배치 좌클릭 우클릭 대기열 작업대 흔한 화로 물뿌리개 스프링클러 생활 조각 강화석 큐브 드라코라이트', icon: 'lifeblacksmith.png' },
       { href: '/life/equipment', title: '장비·강화·큐브', description: '강화·장비스탯 탭, 야간투시 룬과 슈프림 큐브·이탈 옵션', keywords: '드라코라이트 드라코 얻기 강화 시연 소유권 각인서 장비스탯 스탯분배 강화석 별강화 장비강화 큐브 재설정 보존 저장잠재등급 적용등급 큐브적용상한 +0 +3 +5 +8 레어 에픽 유니크 레전드리 가열 야간투시룬 슈프림 이탈 강화탭 장비스탯탭', icon: 'lifesense.png' },
       { href: '/life/codex', title: '생활 도감', description: '9개 대분류 209종, 개별·일괄 등록과 영구 보상', keywords: '생활 도감 수집 등록 가능 등록하기 확인 후 등록 Shift 최대등록 보상 광부 농부 어부 요리사 나무꾼 사육사 금별요리 축산물 생존 기타 방어구 고대도시 시련 고고학 허기 마나 체력 인벤 일괄등록 한번에등록 카테고리 재클릭 부분등록', icon: 'lifeknowledge.png' },

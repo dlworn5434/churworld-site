@@ -8,7 +8,7 @@ const sectionIsActive = (section: (typeof wikiSections)[number]) => {
   if (pathname === '/life') return ['LIFE CONTENTS', 'PRODUCTION', 'LIFE GUIDE'].includes(section.eyebrow);
   if (pathname === '/support') return section.eyebrow === 'SUPPORT';
   if (pathname === '/combat') return section.eyebrow === 'COMBAT & ADVENTURE';
-  if (pathname === '/guide/basic') return ['START HERE', 'SETTLEMENT'].includes(section.eyebrow);
+  if (pathname === '/guide/basic') return ['START HERE', 'SETTLEMENT', 'VILLAGE'].includes(section.eyebrow);
   return false;
 };
 ---
@@ -22,6 +22,24 @@ const sectionIsActive = (section: (typeof wikiSections)[number]) => {
     <meta name="theme-color" content="#101411" />
     <link rel="icon" href="/assets/lifecore/chru.png" type="image/png" />
     <link rel="stylesheet" href="/site.css" />
+    <style is:inline>
+      .search-results-list > a[aria-selected="true"] {
+        background: #e9efd6;
+        box-shadow: inset 3px 0 #718737;
+      }
+      .search-results-list a small { color: #60705b; }
+      .search-results-list a > p { color: #556047; }
+      @media (min-width: 768px) and (max-width: 980px) {
+        .search-results { width: min(620px, calc(100vw - 320px)); }
+      }
+      @media (max-width: 767px) {
+        .global-search:focus-within { justify-self: stretch; margin-left: 0; }
+        .global-search:focus-within > input { font-size: 16px; }
+        .search-results-list > a { grid-template-columns: minmax(0, 1fr) 18px; gap: 3px; }
+        .search-results-list > a > p { grid-area: 2 / 1; display: block; }
+        .search-results-list > a > svg { grid-area: 1 / 2 / 3; }
+      }
+    </style>
   </head>
   <body class={pathname === '/' ? 'home-page' : undefined}>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -38,20 +56,20 @@ const sectionIsActive = (section: (typeof wikiSections)[number]) => {
 
       <div class="global-search" data-search-wrap role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.6-4.6m2.5-5.15a7.65 7.65 0 1 1-15.3 0 7.65 7.65 0 0 1 15.3 0Z" /></svg>
-        <input type="search" data-wiki-search placeholder="궁금한 내용을 검색하세요" autocomplete="off" aria-label="위키 문서 검색" aria-controls="globalSearchResults" aria-expanded="false" />
+        <input type="search" role="combobox" aria-autocomplete="list" data-wiki-search placeholder="문서·명령어·본문 검색" autocomplete="off" aria-label="위키 문서 검색" aria-controls="wikiMatches" aria-expanded="false" />
         <kbd>/</kbd>
         <div class="search-results" id="globalSearchResults" data-search-results hidden>
-          <div class="search-results-head"><span>문서 검색</span><small data-result-count>{searchEntries.length}개 문서</small></div>
-          <div class="search-results-list">
-            {searchEntries.map((entry) => (
-              <a href={entry.href} data-search-item={`${entry.title} ${entry.description} ${entry.keywords ?? ''} ${entry.section}`.toLowerCase()}>
+          <div class="search-results-head"><span>문서 검색</span><small data-result-count aria-live="polite">{searchEntries.length}개 문서</small></div>
+          <div class="search-results-list" id="wikiMatches" role="listbox" aria-label="검색 결과">
+            {searchEntries.map((entry, index) => (
+              <a href={entry.href} id={`wiki-match-${index}`} role="option" tabindex="-1">
                 <span><small>{entry.section}</small><strong>{entry.title}</strong></span>
                 <p>{entry.description}</p>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7" /></svg>
               </a>
             ))}
-            <div class="search-empty" data-search-empty hidden>일치하는 문서가 없습니다.</div>
           </div>
+          <div class="search-empty" data-search-empty hidden>검색 결과가 없습니다. 명령어나 짧은 단어로 다시 찾아보세요.</div>
         </div>
       </div>
 
@@ -139,15 +157,15 @@ const sectionIsActive = (section: (typeof wikiSections)[number]) => {
     </nav>
 
     <script>
+      import { followVillageLink, initSearch } from '../lib/searchUI';
+
       const address = 'churworld.kr';
       const sidebar = document.querySelector('#siteSidebar');
       const menuButtons = [...document.querySelectorAll('[data-menu-toggle]')];
-      const searchWrap = document.querySelector('[data-search-wrap]');
-      const searchInput = document.querySelector('[data-wiki-search]');
-      const searchResults = document.querySelector('[data-search-results]');
-      const searchItems = [...document.querySelectorAll('[data-search-item]')];
-      const searchEmpty = document.querySelector('[data-search-empty]');
-      const resultCount = document.querySelector('[data-result-count]');
+
+      initSearch(closeMenu);
+      void followVillageLink();
+      window.addEventListener('hashchange', followVillageLink);
 
       function openMenu() {
         sidebar?.classList.add('open');
@@ -159,28 +177,6 @@ const sectionIsActive = (section: (typeof wikiSections)[number]) => {
         sidebar?.classList.remove('open');
         document.body.classList.remove('menu-open');
         menuButtons.forEach((button) => button.setAttribute('aria-expanded', 'false'));
-      }
-
-      function filterSearch(value = '') {
-        const query = value.trim().toLowerCase();
-        let visible = 0;
-        searchItems.forEach((item) => {
-          const match = !query || item.getAttribute('data-search-item')?.includes(query);
-          item.toggleAttribute('hidden', !match);
-          if (match) visible += 1;
-        });
-        if (searchEmpty instanceof HTMLElement) searchEmpty.hidden = visible > 0;
-        if (resultCount) resultCount.textContent = `${visible}개 문서`;
-        if (searchResults instanceof HTMLElement) searchResults.hidden = false;
-        if (searchInput instanceof HTMLInputElement) searchInput.setAttribute('aria-expanded', 'true');
-      }
-
-      function openSearch() {
-        closeMenu();
-        if (searchInput instanceof HTMLInputElement) {
-          searchInput.focus();
-          filterSearch(searchInput.value);
-        }
       }
 
       async function copyAddress(button) {
@@ -198,33 +194,7 @@ const sectionIsActive = (section: (typeof wikiSections)[number]) => {
       menuButtons.forEach((button) => button.addEventListener('click', () => sidebar?.classList.contains('open') ? closeMenu() : openMenu()));
       document.querySelectorAll('[data-menu-close]').forEach((button) => button.addEventListener('click', closeMenu));
       document.querySelectorAll('[data-catalog-open]').forEach((button) => button.addEventListener('click', openMenu));
-      document.querySelectorAll('[data-search-open]').forEach((button) => button.addEventListener('click', openSearch));
       document.querySelectorAll('[data-copy-address]').forEach((button) => button.addEventListener('click', () => copyAddress(button)));
-
-      searchInput?.addEventListener('focus', () => filterSearch(searchInput instanceof HTMLInputElement ? searchInput.value : ''));
-      searchInput?.addEventListener('input', () => filterSearch(searchInput instanceof HTMLInputElement ? searchInput.value : ''));
-
-      document.addEventListener('click', (event) => {
-        if (!(event.target instanceof Node)) return;
-        if (!searchWrap?.contains(event.target) && searchResults instanceof HTMLElement) {
-          searchResults.hidden = true;
-          if (searchInput instanceof HTMLInputElement) searchInput.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      document.addEventListener('keydown', (event) => {
-        const target = event.target;
-        const typing = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-        if (event.key === '/' && !typing) {
-          event.preventDefault();
-          openSearch();
-        }
-        if (event.key === 'Escape') {
-          if (searchResults instanceof HTMLElement) searchResults.hidden = true;
-          if (searchInput instanceof HTMLInputElement) searchInput.setAttribute('aria-expanded', 'false');
-          closeMenu();
-        }
-      });
 
       document.querySelector('.side-nav a.active')?.scrollIntoView({ block: 'nearest' });
 
