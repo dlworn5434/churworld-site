@@ -1,0 +1,38 @@
+<svg class="cash-art" width="151" height="115" viewBox="0 0 112 84" fill="none" aria-hidden="true">
+  <defs>
+    <g id="coin-edge" stroke-linejoin="round">
+      <path d="M0 9 6 5 39 5 45 9V15L39 20 31 23H14L6 20 0 15Z" fill="#d98026" stroke="#582e1c" stroke-width="1.6"/>
+      <path d="M7 12v7m7-5v7m9-6v7m8-8v7" stroke="#ffa32e" stroke-width="3"/>
+      <path d="M36 12v7m5-9v6" stroke="#a75523" stroke-width="2"/>
+      <path d="M1 8 6 4 14 1H31L39 4 44 8V11L39 15 31 18H14L6 15 1 11Z" fill="#ffce40" stroke="#603118" stroke-width="1.5"/>
+      <path d="M3 8 8 5 15 3H30L37 5" stroke="#fff28d" stroke-width="2.7"/>
+      <path d="M9 11 15 7H30L36 11 30 14H15Z" fill="#efa52b"/>
+      <path d="M7 13 15 16H30" stroke="#fff184" stroke-width="2"/>
+    </g>
+    <g id="glint"><path d="M0-7 1.8-1.8 7 0 1.8 1.8 0 7-1.8 1.8-7 0-1.8-1.8Z" fill="currentColor"/></g>
+  </defs>
+  <path d="M8 70 34 60 87 58 106 68 91 75 40 81Z" fill="#121f19" opacity=".48"/>
+  <g transform="translate(9 36) scale(.82)">
+    <use href="#coin-edge" y="19"/><use href="#coin-edge" y="11"/><use href="#coin-edge" y="3"/>
+  </g>
+  <g transform="translate(51 5)">
+    {[43,35,27,19,11,3].map(y => <use href="#coin-edge" y={y}/>)}
+  </g>
+  <g transform="translate(52 53) rotate(-12)">
+    <path d="M-10-24H9L17-19 23-10V10L17 19 9 24H-10L-18 19-24 10V-10L-18-19Z" fill="#da7b22" stroke="#603118" stroke-width="2"/>
+    <path d="M-6-24H10L19-18 24-9V9L19 18 10 24H-6L-15 18-20 9V-9L-15-18Z" fill="#ffdf52" stroke="#74391c" stroke-width="1.5"/>
+    <path d="M-18-9-13-17-5-22H9L17-17" stroke="#fff6ac" stroke-width="3"/>
+    <path d="M-5-18H9L15-14 20-7V7L15 14 9 18H-5L-12 13-16 6V-6L-12-13Z" fill="#ffbd30" stroke="#e89420" stroke-width="2.5"/>
+    <path d="M-6 18H9L16 13 20 6" stroke="#fff087" stroke-width="2"/>
+    <g fill="#a95521">
+      <path d="M-7 10V5L-3 1 0-2H5L8 1 11 5V10L8 12 2 10-4 12Z"/>
+      <ellipse cx="-8" cy="-3" rx="2.6" ry="3.7" transform="rotate(-23 -8 -3)"/>
+      <ellipse cx="-2" cy="-9" rx="2.8" ry="4"/>
+      <ellipse cx="6" cy="-9" rx="2.8" ry="4"/>
+      <ellipse cx="12" cy="-3" rx="2.6" ry="3.7" transform="rotate(23 12 -3)"/>
+    </g>
+  </g>
+  <use href="#glint" x="24" y="20" color="#fff6bd"/>
+  <use href="#glint" x="99" y="60" color="#eeff93"/>
+  <path d="M9 31h3v3H9zm85-26h3v3h-3zM38 9h3v3h-3z" fill="#effd96"/>
+</svg>

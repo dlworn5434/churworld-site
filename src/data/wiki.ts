@@ -75,6 +75,7 @@ export const wikiSections: WikiSection[] = [
     title: '후원',
     eyebrow: 'SUPPORT',
     entries: [
+      { href: '/support/charge', title: '캐시 충전 체험', description: '실제 결제 없이 계좌이체와 가상계좌 충전 절차 확인', keywords: '후원 캐시충전 결제체험 결제내역 충전내역 계좌이체 가상계좌 충전금액 환불' },
       { href: '/support/membership', title: '츄르냥 멤버십', description: '등급별 가격, 즉시 이동, 수리와 로얄 편의 기능', keywords: '후원 멤버십 츄르냥 골드츄르냥 로얄츄르냥 혜택 이용권 수리 한닉 정산권 닉네임 컬러권 그라데이션 두글자 변경권 가방27칸 vip' },
       { href: '/guide/basic/benefits', title: '등급 혜택 비교', description: '기본·츄르냥·골드·로얄 등급의 편의 기능 비교', keywords: '등급 혜택 비교 rtp 홈 잠금 제작대 back 수리 가방 비행' }
     ]

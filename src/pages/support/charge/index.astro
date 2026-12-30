@@ -1,0 +1,175 @@
+---
+import Icon from '../../../components/ChargeIcon.astro';
+import CoinArt from '../../../components/ChargeArt.astro';
+import { MIN_AMOUNT, MAX_AMOUNT, PRESETS, TEST_ACCOUNT, format } from '../../../lib/charge';
+import checkoutStyles from '../../../styles/charge.css?inline';
+
+const methods = [
+  { value: 'TRANSFER', title: '계좌이체', subtitle: '이체 확인 후 바로 완료', icon: 'transfer' },
+  { value: 'VIRTUAL_ACCOUNT', title: '가상계좌', subtitle: '계좌 발급 후 입금 확인', icon: 'bank' },
+] as const;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172e24" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>캐시 충전 체험 | 츄르월드</title>
+    <link rel="icon" href="/assets/lifecore/chru.png" type="image/png" />
+    <style is:inline set:html={checkoutStyles}></style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="frame top-row">
+        <a class="brand" href="/"><img src="/assets/lifecore/chru.png" width="34" height="34" alt="" />츄르월드</a>
+        <a class="back" href="/support/"><Icon name="arrow" size={17}/> 후원 안내</a>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="heading">
+        <h1>캐시 충전</h1>
+        <button class="history" id="open-history" type="button" disabled>
+          <Icon name="history" size={18}/> <span>충전 내역</span>
+        </button>
+      </div>
+      <div class="notice" role="status">
+        <strong id="mode">체험 모드</strong>
+        <span id="mode-info">실제 출금이나 게임 내 캐시 지급 없이 충전 과정을 체험할 수 있어요.</span>
+      </div>
+      <noscript>충전 체험을 이용하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+      <div id="alert" class="alert" role="alert" hidden></div>
+      <form class="checkout" id="checkout" autocomplete="off" novalidate>
+        <div class="panel options">
+          <div class="profile">
+            <div class="avatar">
+              <svg width="36" height="36" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+                <path fill="#573933" d="M3 5h6v2h3v3h8V7h3V5h6v19h-3v3H6v-3H3Z"/>
+                <path fill="#fff5dc" d="M5 7h3v3h3v2h10v-2h3V7h3v16h-3v2H8v-2H5Z"/>
+                <path fill="#ff9c93" d="M6 9h2v3H6zm18 0h2v3h-2zM6 19h4v2H6zm16 0h4v2h-4zM15 19h2v2h-2z"/>
+                <path fill="#d98c45" d="M11 12h10v3h-3v-2h-4v2h-3z"/>
+                <path fill="#342b2c" d="M10 16h2v3h-2zm10 0h2v3h-2zm-7 5h2v1h-2zm4 0h2v1h-2z"/>
+              </svg>
+            </div>
+            <div><span class="sub">충전 대상</span><strong>{TEST_ACCOUNT}</strong></div>
+            <span class="tag">체험 계정</span>
+          </div>
+
+          <fieldset class="field amount-field" id="amount-field">
+            <legend>충전 금액</legend>
+            <span class="rate">1원 = 1캐시</span>
+            <div class="amount-grid">
+              {PRESETS.map(n =>
+                <button type="button" class="amount-button" data-amount={n} aria-pressed={n === 10000}>
+                  {format(n)}<span>원</span>
+                </button>
+              )}
+              <button type="button" class="amount-button custom-button" id="choose-custom" aria-pressed="false" aria-controls="custom-area" aria-expanded="false">직접 입력</button>
+            </div>
+            <div id="custom-area" hidden>
+              <label class="custom">
+                <input type="text" inputmode="numeric" id="custom" aria-label="직접 입력할 충전 금액" maxlength="12" placeholder="금액 입력" aria-describedby="range input-error" />
+                <span>원</span>
+              </label>
+              <p id="input-error" class="input-error" aria-live="polite"></p>
+            </div>
+            <p class="hint" id="range">최소 {format(MIN_AMOUNT)}원 · 체험은 한 번에 {format(MAX_AMOUNT)}원까지 가능해요.</p>
+          </fieldset>
+          <fieldset class="field methods" id="methods">
+            <legend>결제 방법</legend>
+            <div class="method-grid">
+              {methods.map(m =>
+                <label class="method">
+                  <input type="radio" name="method" value={m.value} checked={m.value === 'TRANSFER'}/>
+                  <Icon name={m.icon} size={23} />
+                  <span><strong>{m.title}</strong><small>{m.subtitle}</small></span>
+                  <i aria-hidden="true"></i>
+                </label>
+              )}
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="panel summary" aria-label="충전 내용 확인">
+          <div class="slip">
+            <CoinArt/>
+            <div>
+              <h2>예상 충전 캐시</h2>
+              <p aria-live="polite" aria-atomic="true"><strong id="cash">10,000</strong> 캐시</p>
+            </div>
+          </div>
+          <div class="total">
+            <dl>
+              <div><dt>상품</dt><dd>츄르월드 캐시</dd></div>
+              <div><dt>결제 방법</dt><dd id="selected-method">계좌이체</dd></div>
+              <div class="payable"><dt>결제 금액</dt><dd><span id="amount">10,000</span>원</dd></div>
+            </dl>
+            <label class="consent">
+              <input id="agree" type="checkbox"/>
+              <span>실제 결제와 캐시 지급이 없는 테스트임을 확인했어요.</span>
+            </label>
+            <button id="submit-charge" type="submit" class="primary" disabled>
+              <span id="submit-text">충전 체험하기</span><Icon name="next" size={19}/>
+            </button>
+            <div class="policies">
+              <a href="#refund">충전·환불 안내</a><span aria-hidden="true">·</span><a href="#privacy">개인정보 처리 안내</a>
+            </div>
+          </div>
+        </aside>
+      </form>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">충전 전 확인해 주세요</h2>
+        <details id="benefits">
+          <summary>캐시와 후원누적금은 어떻게 다른가요?<Icon name="down"/></summary>
+          <div>
+            <p>충전 금액 1원당 1캐시이며 금액별 추가 캐시는 없어요. 게임 안에서 캐시를 츄르로 교환할 때만 교환액의 10%가 후원누적금으로 쌓여요.</p>
+            <p>예를 들어 10,000캐시를 모두 교환하면 10,000츄르와 후원누적금 1,000을 받아요. <a href="/guide/basic/economy/#츄르-atm">교환 방법 보기</a></p>
+          </div>
+        </details>
+        <details id="items">
+          <summary>캐시 사용처와 무작위 뽑기 안내<Icon name="down"/></summary>
+          <div>
+            <p>츄르는 <a href="/support/membership/">멤버십</a>과 <a href="/guide/basic/shop/#후원상점">후원상점</a>의 편의 아이템, 코디 뽑기권 등에 사용해요. 후원누적금은 누적금 상점의 슈프림 큐브와 영웅 방어구 스킨 뽑기 상자 등에 사용할 수 있어요.</p>
+            <p>코디 뽑기와 스킨 뽑기 상자는 결과가 무작위이며 같은 상품이 다시 나올 수 있어요. <a href="/guide/basic/codi/#코디-뽑기">코디 뽑기 안내</a></p>
+          </div>
+        </details>
+        <details id="refund">
+          <summary>충전·취소·환불 안내<Icon name="down"/></summary>
+          <div>
+            <p>이 페이지는 테스트 전용이에요. 체험 계정은 게임 계정과 연결되지 않으며, 결제 금액과 결과는 예시예요. 실제 계좌로 돈을 보내지 마세요.</p>
+            <p>계좌이체는 결제 승인, 가상계좌는 입금 확인 후에만 완료로 표시돼요. 계좌를 발급한 것만으로는 충전되지 않아요.</p>
+            <p>모의 결제는 완료 전에 취소할 수 있어요. 실제 청구가 없어 체험 내역은 환불 대상이 아니에요. 별도로 결제한 건의 미지급·중복 결제·청약철회 문의는 <a href="https://discord.gg/9n4F7rYWVE" target="_blank" rel="noopener noreferrer">공식 디스코드 문의</a>로 접수해 주세요. 실제 거래의 법정 권리는 이 체험 안내로 제한되지 않아요.</p>
+          </div>
+        </details>
+        <details id="privacy">
+          <summary>개인정보 처리 안내<Icon name="down"/></summary>
+          <div>
+            <p>모의 결제는 이름, 게임 계정, 전화번호, 계좌번호를 입력받지 않아요. 체험용 주문번호, 금액, 결제 방법, 처리 상태와 시간은 현재 브라우저 탭에만 저장해요. 최근 20건을 최대 24시간 동안 표시하며 충전 내역에서 지울 수 있어요.</p>
+            <p>별도 토스 테스트 모드에서는 결제 확인을 위해 토스페이먼츠로 테스트 주문번호, 상품명, 금액, 결제 방법 등을 전달해요. 실제 개인 금융정보는 입력하지 마세요. 테스트 결과 조회용 쿠키는 24시간 유지하고, 서버는 주문 정보와 결제 식별값을 최대 7일간 조회에 사용한 뒤 다음 테스트 접속 시 삭제해요.</p>
+            <p>사이트 제공 및 보안 처리에는 Cloudflare를 이용해요. 관련 문의는 <a href="https://discord.gg/9n4F7rYWVE" target="_blank" rel="noopener noreferrer">공식 디스코드</a>에서 운영진에게 보내 주세요.</p>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer class="frame">
+      <div class="seller">
+        <strong>여울</strong><span>대표 이재구</span><span>사업자등록번호 699-09-03606</span>
+      </div>
+      <nav><a href="/terms/">서버 이용 약관</a><a href="https://discord.gg/9n4F7rYWVE" target="_blank" rel="noopener noreferrer">디스코드 문의 <Icon name="external" size={13}/></a></nav>
+      <p>츄르월드는 Mojang 또는 Microsoft가 승인하거나 운영하는 공식 Minecraft 서비스가 아닙니다.</p>
+    </footer>
+    <dialog id="sheet" aria-labelledby="dialog-title">
+      <div class="sheet-top">
+        <h2 id="dialog-title" tabindex="-1">충전 내역</h2>
+        <button type="button" aria-label="닫기" id="close"><Icon name="close" size={21}/></button>
+      </div>
+      <div id="dialog-content"></div>
+      <p id="dialog-message" role="alert" hidden></p>
+      <div id="dialog-actions"></div>
+    </dialog>
+    <script>import '../../../lib/chargeUI';</script>
+  </body>
+</html>
